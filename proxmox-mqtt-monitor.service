@@ -1,0 +1,21 @@
+[Unit]
+Description=Proxmox VE metrics and VM status to MQTT
+Documentation=file:/opt/proxmox-mqtt-monitor/README.md
+After=network-online.target pve-cluster.service
+Wants=network-online.target
+ConditionPathExists=/opt/proxmox-mqtt-monitor/config.json
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/proxmox-mqtt-monitor
+ExecStart=/usr/bin/python3 /opt/proxmox-mqtt-monitor/proxmox_mqtt_monitor.py --config /opt/proxmox-mqtt-monitor/config.json
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=10
+TimeoutStopSec=15
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

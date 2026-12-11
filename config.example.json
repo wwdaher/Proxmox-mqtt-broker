@@ -1,0 +1,39 @@
+{
+  "destination": {
+    "host": "192.168.1.50",
+    "port": 1883,
+    "client_id": "proxmox-pve1",
+    "username": "",
+    "password": "",
+    "keepalive": 60,
+    "tls": {
+      "enabled": false,
+      "ca_cert": null,
+      "client_cert": null,
+      "client_key": null,
+      "insecure": false
+    }
+  },
+  "publish_targets": [
+    {
+      "topic": "proxmox/pve1/state",
+      "qos": 1,
+      "retain": true
+    },
+    {
+      "topic": "monitoring/proxmox/pve1",
+      "qos": 0,
+      "retain": false
+    }
+  ],
+  "interval_seconds": 15,
+  "network_interfaces": null,
+  "cpu_temperature_path": null,
+  "power_source": "auto",
+  "power_ipmi_command": ["ipmitool", "dcmi", "power", "reading"],
+  "power_ipmi_timeout_seconds": 3,
+  "power_rapl_path": null,
+  "include_containers": false,
+  "vm_command_timeout_seconds": 5,
+  "log_level": "INFO"
+}
